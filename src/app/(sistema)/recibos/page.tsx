@@ -1,6 +1,6 @@
 import { Ban, CircleCheck, FileDown, FileText, Plus, Printer, ReceiptText, SearchX } from 'lucide-react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/componentes/link';
 import { Cabeca, Etiqueta, Vazio } from '@/componentes/basicos';
 import { Busca, Coluna, Filtro, FiltroData, LimparFiltros, Paginas } from '@/componentes/lista';
 import { faixa, lerBusca, lerData, lerOpcao, lerOrdem, lerPagina, POR_PAGINA, type Parametros } from '@/lib/consulta';
@@ -168,7 +168,7 @@ export default async function Recibos({ searchParams }: { searchParams: Promise<
                           </td>
                           <td className="sr-extra">
                             <div className="sr-acoes">
-                              <Link href={`/recibos/${x.numero}?imprimir=1`} prefetch={false} className="rs-botao leve icone" aria-label={`Imprimir o recibo ${numero}`} title="Imprimir">
+                              <Link href={`/recibos/${x.numero}?imprimir=1`} className="rs-botao leve icone" aria-label={`Imprimir o recibo ${numero}`} title="Imprimir">
                                 <Printer className="rs-icone" aria-hidden />
                               </Link>
                               <a href={`/recibos/${x.numero}/pdf`} download className="rs-botao leve icone" aria-label={`Baixar o PDF do recibo ${numero}`} title="Baixar PDF">

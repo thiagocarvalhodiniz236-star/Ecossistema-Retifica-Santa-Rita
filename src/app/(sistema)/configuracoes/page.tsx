@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/componentes/link';
 import { Cabeca, Painel } from '@/componentes/basicos';
 import { exigirSessao, pode } from '@/lib/sessao';
 import { bancoDoUsuario } from '@/lib/supabase/servidor';

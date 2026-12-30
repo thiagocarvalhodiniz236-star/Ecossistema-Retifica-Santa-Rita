@@ -1,6 +1,6 @@
 import { ChevronLeft } from 'lucide-react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/componentes/link';
 import { Cabeca } from '@/componentes/basicos';
 import { exigirSessao, pode } from '@/lib/sessao';
 import { lerModelos } from '@/modulos/recibos/consultas';

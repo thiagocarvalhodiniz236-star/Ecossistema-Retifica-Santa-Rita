@@ -1,7 +1,7 @@
 'use client';
 
 import { Ban, FileDown, PencilLine, Plus, Printer } from 'lucide-react';
-import Link from 'next/link';
+import Link from '@/componentes/link';
 import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
 import { useAvisoRapido } from '@/componentes/aviso-rapido';
 import { Aviso } from '@/componentes/basicos';
