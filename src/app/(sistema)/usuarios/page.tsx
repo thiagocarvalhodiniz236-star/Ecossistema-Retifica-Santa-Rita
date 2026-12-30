@@ -56,7 +56,7 @@ export default async function Usuarios({ searchParams }: { searchParams: Promise
             <table className="rs-tabela sr-tabela">
               <thead>
                 <tr>
-                  <Coluna chave="nome" padrao>
+                  <Coluna chave="nome" padrao="sobe">
                     Nome
                   </Coluna>
                   <Coluna chave="papel">Nível</Coluna>

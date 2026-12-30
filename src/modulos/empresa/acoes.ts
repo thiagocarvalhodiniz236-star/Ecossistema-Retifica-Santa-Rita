@@ -7,7 +7,7 @@ import { exigirSessao } from '@/lib/sessao';
 import { bancoDoUsuario } from '@/lib/supabase/servidor';
 import { esquemaEmpresa, type DadosDaEmpresa } from './esquema';
 
-const COLUNAS = 'nome_fantasia, razao_social, cnpj, telefone, whatsapp, email, cep, endereco, cidade, estado';
+const COLUNAS = 'nome_fantasia, razao_social, cnpj, inscricao_estadual, ramo, telefone, whatsapp, email, cep, endereco, cidade, estado';
 
 export async function salvarEmpresa(versao: number, entrada: DadosDaEmpresa): Promise<Resultado<{ versao: number }, DadosDaEmpresa>> {
   await exigirSessao('configuracoes.editar');

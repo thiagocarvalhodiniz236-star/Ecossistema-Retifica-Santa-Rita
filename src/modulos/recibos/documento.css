@@ -1,0 +1,65 @@
+/*
+ * Folha A4 do recibo. O papel é sempre branco com letra preta, nos dois temas: por isso as cores são fixas.
+ * --mm é um milímetro do papel: na tela, 1/210 da largura disponível; na impressão, um milímetro de verdade.
+ * --u é a medida do conteúdo: igual a --mm, ou menor quando textos longos precisam caber em uma folha.
+ */
+.papel-area { container-type: inline-size; width: 100%; max-width: 794px; margin-inline: auto; }
+.papel {
+  --mm: calc(100cqw / 210);
+  --u: calc(var(--mm) * var(--escala));
+  --pt: calc(var(--u) * .3528);
+  --ouro: #b8901f;
+  position: relative; width: 100%; height: calc(var(--mm) * 296); padding: calc(var(--mm) * var(--margem)); overflow: hidden;
+  display: flex; flex-direction: column; background: #fff; color: #111; border: 1px solid var(--linha);
+  font: 400 calc(var(--pt) * 9.5)/1.42 var(--font-texto); -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.papel > * { flex: none; position: relative; }
+.papel p, .papel dl, .papel dd { margin: 0; }
+.papel strong { font-weight: 700; }
+.papel dt { font-size: calc(var(--pt) * 8); line-height: 1.2; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: #555; }
+
+.papel-cabecalho { display: flex; align-items: center; gap: calc(var(--u) * 7); color: #333; overflow-wrap: anywhere; }
+.papel-cabecalho img { width: calc(var(--u) * 33); height: calc(var(--u) * 33); object-fit: contain; border-radius: calc(var(--u) * 2.5); flex: none; }
+.papel-cabecalho > div { min-width: 0; }
+.papel .papel-empresa { font: 700 calc(var(--pt) * 25)/1 var(--font-titulo); letter-spacing: .016em; color: #000; text-transform: uppercase; margin-bottom: calc(var(--u) * 1); }
+.papel-razao { font-weight: 600; color: #111; }
+.papel-filete { margin: calc(var(--u) * 5) 0 calc(var(--u) * 7); height: calc(var(--u) * 1.7); background: linear-gradient(#000 70%, var(--ouro) 70%); }
+
+.papel-identificacao { display: flex; align-items: flex-end; justify-content: space-between; gap: calc(var(--u) * 6); }
+.papel-titulo { font: 700 calc(var(--pt) * 26)/1 var(--font-titulo); letter-spacing: .027em; white-space: nowrap; }
+.papel-via { display: inline-block; margin-left: calc(var(--u) * 1); padding: calc(var(--u) * .6) calc(var(--u) * 2); border: calc(var(--u) * .3) solid #000; font: 600 calc(var(--pt) * 10)/1.3 var(--font-titulo); letter-spacing: .06em; vertical-align: middle; }
+.papel-identificacao dl { display: flex; flex: none; border: calc(var(--u) * .3) solid #000; }
+.papel-identificacao dl > div { min-width: calc(var(--u) * 29); padding: calc(var(--u) * 1.6) calc(var(--u) * 3.5); }
+.papel-identificacao dl > div + div, .papel-quadro > div + div { border-left: calc(var(--u) * .3) solid #000; }
+.papel-identificacao dd { margin-top: calc(var(--u) * .5); font: 700 calc(var(--pt) * 14.5)/1.1 var(--font-titulo); letter-spacing: .02em; }
+
+.papel-quadro { display: grid; grid-template-columns: 1.5fr 1fr 1.25fr; margin-top: calc(var(--u) * 8) !important; border: calc(var(--u) * .3) solid #000; border-left: calc(var(--u) * 1.6) solid var(--ouro); }
+.papel-quadro > div { min-width: 0; padding: calc(var(--u) * 3.4) calc(var(--u) * 4.5); }
+.papel-quadro dd { margin-top: calc(var(--u) * 1.6); font-size: calc(var(--pt) * 12); line-height: 1.25; font-weight: 600; overflow-wrap: anywhere; }
+.papel-quadro .valor { margin-top: calc(var(--u) * 1); font: 700 calc(var(--pt) * var(--valor))/1.1 var(--font-titulo); white-space: nowrap; }
+
+.papel-corpo { margin-top: calc(var(--u) * 9); font-size: calc(var(--pt) * var(--corpo)); line-height: 1.6; overflow-wrap: anywhere; }
+.papel-corpo p + p { margin-top: calc(var(--u) * 4.5); }
+.papel-corpo .papel-nota { padding: calc(var(--u) * 2.4) calc(var(--u) * 3.5); border: calc(var(--u) * .3) solid #999; font-size: calc(var(--pt) * 10); line-height: 1.4; }
+
+.papel-final { margin-top: auto; padding-top: calc(var(--u) * 4); }
+.papel .papel-cancelado { margin-bottom: calc(var(--u) * 5); padding: calc(var(--u) * 2.6) calc(var(--u) * 3.5); border: calc(var(--u) * .4) solid #aa1414; color: #7a0f0f; font-size: calc(var(--pt) * 10); line-height: 1.4; overflow-wrap: anywhere; }
+.papel .papel-local { margin-bottom: calc(var(--u) * 4); font-size: calc(var(--pt) * 12); }
+.papel-assinatura { display: flex; align-items: flex-end; gap: calc(var(--u) * 8); }
+.papel-assinatura > div { flex: 1; min-width: 0; padding-top: calc(var(--u) * 2); border-top: calc(var(--u) * .35) solid #000; text-align: center; color: #333; }
+.papel-assinatura strong { display: block; font: 700 calc(var(--pt) * 13)/1.25 var(--font-titulo); letter-spacing: .03em; color: #000; }
+.papel-assinatura > span { flex: none; width: calc(var(--u) * 58); height: calc(var(--u) * 36); padding: calc(var(--u) * 1.4) calc(var(--u) * 2); border: calc(var(--u) * .25) dashed #888; border-radius: calc(var(--u) * 1.5); font-size: calc(var(--pt) * 7.5); letter-spacing: .08em; text-transform: uppercase; color: #666; }
+.papel-rodape { display: flex; align-items: baseline; justify-content: space-between; gap: calc(var(--u) * 5); margin-top: calc(var(--u) * 7); padding-top: calc(var(--u) * 2); border-top: calc(var(--u) * .25) solid var(--ouro); font-size: calc(var(--pt) * 8.5); color: #444; }
+.papel-rodape strong { color: #000; }
+.papel-rodape > :first-child { flex: none; }
+.papel-rodape > :nth-child(2) { flex: 1; text-align: center; overflow-wrap: anywhere; }
+.papel-rodape > :last-child { max-width: 45%; text-align: right; }
+/* Fica atrás do texto, que continua legível. */
+.papel > .papel-selo { position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%) rotate(-24deg); padding: calc(var(--u) * 3) calc(var(--u) * 9); border: calc(var(--u) * 1.3) solid currentColor; border-radius: calc(var(--u) * 2); color: #aa1414; opacity: .6; font: 700 calc(var(--pt) * 60)/1 var(--font-titulo); letter-spacing: .05em; pointer-events: none; }
+
+@page recibo { size: A4 portrait; margin: 0; }
+@media print {
+  html:has(.papel), body:has(.papel) { background: #fff; min-height: 0; height: auto; }
+  .papel { --mm: 1mm; width: 210mm; border: 0; page: recibo; break-inside: avoid; }
+  .papel-area { container-type: normal; width: 210mm; max-width: none; margin: 0; }
+}

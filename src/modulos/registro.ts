@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { History, House, Settings, Users } from 'lucide-react';
+import { History, House, ReceiptText, Settings, Users } from 'lucide-react';
 
 export type ItemDeMenu = { href: string; nome: string; curto: string; icone: LucideIcon; permissao?: string };
 
@@ -9,6 +9,7 @@ export type ItemDeMenu = { href: string; nome: string; curto: string; icone: Luc
  */
 export const MENU: ItemDeMenu[] = [
   { href: '/', nome: 'Painel inicial', curto: 'Painel', icone: House },
+  { href: '/recibos', nome: 'Recibos', curto: 'Recibos', icone: ReceiptText, permissao: 'recibos.ver' },
   { href: '/usuarios', nome: 'Usuários e permissões', curto: 'Usuários', icone: Users, permissao: 'administrador' },
   { href: '/historico', nome: 'Histórico de atividades', curto: 'Histórico', icone: History, permissao: 'usuarios.ver_auditoria' },
   { href: '/configuracoes', nome: 'Configurações', curto: 'Ajustes', icone: Settings, permissao: 'configuracoes.editar' },

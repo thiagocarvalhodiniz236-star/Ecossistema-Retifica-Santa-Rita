@@ -24,6 +24,8 @@ npm run empresa:criar -- --empresa "Retífica Santa Rita" --nome "Nome do admini
 
 O comando mostra a senha temporária uma vez. Os demais usuários são cadastrados pelo administrador, dentro do sistema.
 
+Para trazer os recibos do sistema anterior, siga [Recibos](recibos.md#trazer-os-recibos-do-sistema-anterior).
+
 ## Antes do uso real
 
 - Plano pago do Supabase: o gratuito não tem backup e pausa após uma semana sem uso.

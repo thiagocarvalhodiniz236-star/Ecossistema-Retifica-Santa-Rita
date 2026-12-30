@@ -81,6 +81,8 @@ export function FormularioDaEmpresa({ inicial, versaoInicial }: { inicial: Dados
         <Campo {...ligar('nome_fantasia')} ajuda="Aparece no topo do sistema." maxLength={120} />
         <Campo {...ligar('razao_social')} largura="m" maxLength={160} />
         <Campo {...ligar('cnpj')} largura="m" maxLength={18} />
+        <Campo {...ligar('inscricao_estadual')} largura="m" maxLength={20} />
+        <Campo {...ligar('ramo')} largura="m" maxLength={120} ajuda="Sai no cabeçalho dos recibos." />
         <Campo {...ligar('telefone')} largura="t" type="tel" maxLength={20} />
         <Campo {...ligar('whatsapp')} largura="t" type="tel" maxLength={20} />
         <Campo {...ligar('email')} largura="t" type="email" maxLength={160} />

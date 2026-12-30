@@ -13,9 +13,22 @@ export function formatarQuando(d: string | Date, agora = new Date()) {
   return `${nome}, ${formatarHora(d)}`;
 }
 
+/** Data de hoje em São Paulo, no formato AAAA-MM-DD. */
+export const hojeEmSaoPaulo = (agora = new Date()) => new Intl.DateTimeFormat('sv-SE', { timeZone: FUSO }).format(agora);
+
+/** Datas sem hora ("2026-12-30") não passam por fuso horário. */
+export const formatarDia = (iso: string) => iso.split('-').reverse().join('/');
+
+export function formatarReais(centavos: number) {
+  const inteiro = String(Math.floor(centavos / 100)).replace(/\B(?=(\d{3})+$)/g, '.');
+  return `R$ ${inteiro},${String(centavos % 100).padStart(2, '0')}`;
+}
+
 export const soDigitos = (t: string) => t.replace(/\D/g, '');
 
 export const formatarCnpj = (t: string) => t.replace(/^(\w{2})(\w{3})(\w{3})(\w{4})(\d{2})$/, '$1.$2.$3/$4-$5');
+export const formatarCpf = (t: string) => t.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, '$1.$2.$3-$4');
+export const formatarDocumento = (t: string) => (t.length === 11 ? formatarCpf(t) : formatarCnpj(t));
 export const formatarCep = (t: string) => t.replace(/^(\d{5})(\d{3})$/, '$1-$2');
 
 /** Confere os dois dígitos do CNPJ, inclusive no formato novo, com letras. */
@@ -33,4 +46,13 @@ export function cnpjValido(cnpj: string) {
   };
   const d1 = digito(cnpj.slice(0, 12));
   return cnpj.endsWith(`${d1}${digito(cnpj.slice(0, 12) + d1)}`);
+}
+
+export function cpfValido(cpf: string) {
+  if (!/^\d{11}$/.test(cpf) || /^(.)\1+$/.test(cpf)) return false;
+  const digito = (n: number) => {
+    const soma = [...cpf.slice(0, n)].reduce((s, c, i) => s + Number(c) * (n + 1 - i), 0);
+    return ((soma * 10) % 11) % 10;
+  };
+  return cpf.endsWith(`${digito(9)}${digito(10)}`);
 }

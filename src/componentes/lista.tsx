@@ -4,18 +4,25 @@ import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Search } from 'lucide-re
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState, useTransition } from 'react';
 
+// Destino já pedido e ainda não aberto: dois filtros mudados em seguida se somam, em vez de o segundo desfazer o primeiro.
+let pedido: { caminho: string; filtros: URLSearchParams } | null = null;
+
 function useEndereco() {
   const router = useRouter();
   const caminho = usePathname();
   const atuais = useSearchParams();
   const [mudando, iniciar] = useTransition();
+  useEffect(() => {
+    pedido = null;
+  }, [atuais, caminho]);
   const mudar = (novos: Record<string, string>) => {
-    const p = new URLSearchParams(atuais);
+    const p = new URLSearchParams(pedido?.caminho === caminho ? pedido.filtros : atuais);
     if (!('pagina' in novos)) p.delete('pagina');
     for (const [c, v] of Object.entries(novos)) {
       if (v) p.set(c, v);
       else p.delete(c);
     }
+    pedido = { caminho, filtros: p };
     iniciar(() => router.replace(p.size ? `${caminho}?${p}` : caminho, { scroll: false }));
   };
   return { atuais, mudar, mudando };
@@ -84,11 +91,11 @@ export function LimparFiltros() {
   );
 }
 
-export function Coluna({ chave, padrao, children }: { chave: string; padrao?: boolean; children: string }) {
+export function Coluna({ chave, padrao, children }: { chave: string; padrao?: 'sobe' | 'desce'; children: string }) {
   const { atuais, mudar } = useEndereco();
   const ordem = atuais.get('ordem') ?? '';
-  const sobe = ordem === chave || (!ordem && padrao);
-  const desce = ordem === `-${chave}`;
+  const sobe = ordem === chave || (!ordem && padrao === 'sobe');
+  const desce = ordem === `-${chave}` || (!ordem && padrao === 'desce');
   const Icone = desce ? ArrowDown : ArrowUp;
   return (
     <th scope="col" aria-sort={sobe ? 'ascending' : desce ? 'descending' : undefined}>

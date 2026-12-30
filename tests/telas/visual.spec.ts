@@ -26,11 +26,15 @@ test('busca sem acento, filtro, ordem e página ficam no endereço', async ({ br
 });
 
 test('acessibilidade e largura em todas as telas, nos dois temas', async ({ browser }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(150_000);
   const { admin } = await empresaPronta();
   const p = await pessoaPronta(admin, 'gerente', ['estoque.ver'], 'Leandro Aparecido de Vasconcelos Albuquerque Cavalcanti');
+  const recibo = { nome: 'Cliente de Nome Muito Comprido dos Santos Albuquerque', valor_centavos: 99999999, data_recebimento: '2026-01-05', os: '45', tipo_pagamento: 'transferencia' };
+  for (let i = 0; i < 2; i++) await admin.cliente.rpc('emitir_recibo', { p_chave: crypto.randomUUID(), p_dados: recibo, p_confirmar: true }).throwOnError();
+  await admin.cliente.rpc('cancelar_recibo', { p_numero: 2, p_justificativa: 'Emitido em dobro' }).throwOnError();
+  await admin.cliente.from('recibos_modelos').insert({ nome: 'Modelo de teste', descricao: 'retífica de cabeçote' }).throwOnError();
   const page = await abrirComo(browser, admin.email);
-  const caminhos = ['/', '/usuarios', '/usuarios/novo', `/usuarios/${p.id}`, '/historico', '/configuracoes', '/minha-conta', '/sem-permissao', '/entrar'];
+  const caminhos = ['/', '/recibos', '/recibos/novo', '/recibos/2', '/recibos/modelos', '/usuarios', '/usuarios/novo', `/usuarios/${p.id}`, '/historico', '/configuracoes', '/minha-conta', '/sem-permissao', '/entrar'];
   for (const tema of ['escritorio', 'oficina']) {
     await page.context().addCookies([{ name: 'tema', value: tema, url: 'http://localhost:3000' }]);
     for (const caminho of caminhos) {

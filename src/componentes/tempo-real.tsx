@@ -9,7 +9,7 @@ type Conexao = 'conectando' | 'ligada' | 'fora';
 const Contexto = createContext<Conexao>('ligada');
 export const useConexao = () => useContext(Contexto);
 
-const TABELAS = ['usuarios', 'configuracoes', 'auditoria'] as const;
+const TABELAS = ['usuarios', 'configuracoes', 'auditoria', 'recibos', 'recibos_modelos', 'configuracoes_recibos'] as const;
 
 /** Atualiza a tela aberta quando algo muda no banco. O banco só avisa sobre o que a pessoa pode ver. */
 export function TempoReal({ children }: { children: ReactNode }) {
