@@ -1,0 +1,99 @@
+/* Complementos do sistema aos componentes do Design System. Valores sempre dos tokens. */
+html { height: 100%; }
+body { min-height: 100%; }
+h1, h2, h3, p { overflow-wrap: anywhere; }
+.sr-apoio { margin: 4px 0 0; color: var(--texto-suave); }
+.sr-aviso-texto { flex: 1; min-width: 0; }
+.sr-aviso-texto > * + * { margin-top: var(--espaco-3); }
+.sr-corpo-cheio { padding: var(--espaco-5) !important; }
+.sr-esqueleto { padding: var(--espaco-5); display: grid; gap: 22px; }
+.sr-botoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); align-items: center; }
+.sr-grade { display: grid; gap: var(--espaco-5); grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
+.sr-coluna { display: grid; gap: var(--espaco-5); min-width: 0; }
+.sr-estreita { max-width: 760px; width: 100%; }
+.sr-formulario { display: grid; gap: var(--espaco-5); }
+.sr-senha { display: grid; gap: var(--espaco-2); justify-items: start; }
+.sr-senha > .rs-campo { width: 100%; }
+.sr-voltar { display: inline-flex; align-items: center; gap: var(--espaco-1); color: var(--texto-suave); font-weight: 500; text-decoration: none; width: fit-content; }
+.sr-voltar:hover { color: var(--texto); text-decoration: underline; text-underline-offset: 3px; }
+.sr-credencial { margin: 0; padding: var(--espaco-4); background: var(--fundo); border-radius: var(--canto-2); display: grid; gap: var(--espaco-3); }
+.sr-credencial dt { font-size: 13px; line-height: 18px; color: var(--texto-suave); }
+.sr-credencial dd { margin: 0; font: 600 17px/24px var(--font-texto); overflow-wrap: anywhere; user-select: all; }
+
+/* Estrutura: menu fixo no computador, navegação inferior abaixo de 1024px */
+.sr-app { min-height: 100vh; min-height: 100dvh; }
+.sr-app > .rs-lateral { position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.sr-principal { min-width: 0; }
+.sr-principal > .rs-topo { position: sticky; top: 0; z-index: 5; min-height: 64px; }
+.sr-empresa { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sr-base { display: none; }
+.rs-lateral .conta { display: block; min-height: 0; border-radius: var(--canto-2); font-weight: 400; }
+.rs-lateral .conta b { overflow-wrap: anywhere; }
+.sr-pular { position: absolute; left: var(--espaco-3); top: -60px; z-index: 20; }
+.sr-pular:focus { top: var(--espaco-3); }
+.sr-rapidos { position: fixed; right: var(--espaco-5); bottom: var(--espaco-5); z-index: 30; max-width: calc(100vw - 32px); }
+
+/* Tabela */
+.sr-tabela tbody tr { position: relative; }
+.sr-tabela .sr-registro { color: inherit; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.sr-tabela .sr-registro::after { content: ''; position: absolute; inset: 0; }
+.sr-tabela .sr-registro:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sr-filtro-data { display: inline-flex; align-items: center; gap: var(--espaco-2); font: 600 14px/20px var(--font-texto); color: var(--texto-suave); }
+.sr-filtro-data .rs-entrada { width: auto; }
+.sr-comparar { border-collapse: collapse; }
+.sr-comparar th, .sr-comparar td { text-align: left; padding: 4px var(--espaco-4) 4px 0; vertical-align: top; }
+.sr-comparar thead th { font-size: 13px; color: var(--texto-suave); }
+
+/* Permissões */
+.sr-permissoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--espaco-5); }
+.sr-permissoes fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.sr-permissoes legend { font: 600 15px/22px var(--font-texto); padding: 0 0 var(--espaco-1); }
+.sr-marcar { display: flex; align-items: flex-start; gap: var(--espaco-3); padding: 9px 0; cursor: pointer; }
+.sr-marcar input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: var(--foco); }
+.sr-marcar:has(:disabled) { color: var(--texto-suave); cursor: not-allowed; }
+
+.sr-historico { padding: 0 var(--espaco-5); }
+.sr-historico p { overflow-wrap: anywhere; }
+
+/* Entrada: o brunimento cruzado do cilindro aparece só aqui */
+.sr-entrada { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--superficie); }
+.sr-entrada-marca { background: var(--grafite); position: relative; overflow: hidden; display: grid; place-items: center; padding: var(--espaco-6); }
+.sr-entrada-marca::before { content: ''; position: absolute; inset: 0; opacity: .5;
+  background: repeating-linear-gradient(45deg, var(--grafite-alto) 0 1px, transparent 1px 16px), repeating-linear-gradient(-45deg, var(--grafite-alto) 0 1px, transparent 1px 16px); }
+.sr-entrada-marca img { position: relative; width: min(420px, 78%); height: auto; }
+.sr-entrada-form { display: grid; align-content: center; justify-items: center; padding: var(--espaco-6) var(--espaco-5); }
+.sr-entrada-form > div { width: 100%; max-width: 380px; display: grid; gap: var(--espaco-5); }
+.sr-entrada-form .rs-botao { width: 100%; }
+
+@media (max-width: 1023px) {
+  .sr-app { grid-template-columns: minmax(0, 1fr); padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .sr-app > .rs-lateral { display: none; }
+  .sr-base { display: grid; position: fixed; inset: auto 0 0; z-index: 10; padding-bottom: env(safe-area-inset-bottom); }
+  .sr-base a { min-height: 56px; }
+  .rs-topo, .rs-pagina { padding-inline: var(--espaco-4); }
+  .rs-botao, .rs-entrada { min-height: var(--altura-toque); }
+  .rs-botao.icone { width: var(--altura-toque); }
+  .rs-entrada { font-size: 16px; }
+  .rs-paginas button { min-width: 44px; height: 44px; }
+  .sr-grade { grid-template-columns: minmax(0, 1fr); }
+  .sr-rapidos { inset: auto var(--espaco-4) calc(76px + env(safe-area-inset-bottom)); }
+  .sr-marcar { padding: 13px 0; }
+}
+@media (max-width: 767px) {
+  .rs-cabeca > .rs-botao { width: 100%; }
+  .rs-painel > header, .sr-historico { padding-inline: var(--espaco-4); }
+  .rs-painel > .corpo { padding-inline: var(--espaco-4); }
+  .sr-corpo-cheio { padding: var(--espaco-4) !important; }
+  .sr-filtro-data { flex: 1 1 100%; justify-content: space-between; }
+  .sr-tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sr-tabela, .sr-tabela tbody { display: block; }
+  .sr-tabela tr { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-1) var(--espaco-4); padding: var(--espaco-4); border-top: 1px solid var(--linha); }
+  .sr-tabela tbody td { display: block; border: 0; padding: 0 !important; }
+  .sr-tabela tbody td:first-child { flex: 1 1 100%; font-size: 17px; line-height: 24px; }
+  .rs-historico li { grid-template-columns: 20px 1fr; }
+  .rs-historico time { grid-column: 2; }
+  .sr-entrada { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .sr-entrada-marca { padding: var(--espaco-5); }
+  .sr-entrada-marca img { width: 180px; }
+  .sr-entrada-form { align-content: start; }
+}

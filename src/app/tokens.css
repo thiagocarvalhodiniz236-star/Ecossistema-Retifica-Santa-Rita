@@ -1,0 +1,90 @@
+/* Gerado de design/tokens.json por "npm run design:tokens". Não edite aqui. */
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url("/fontes/barlow-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-display:swap;src:url("/fontes/barlow-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url("/fontes/barlow-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow";font-weight:700;font-display:swap;src:url("/fontes/barlow-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url("/fontes/barlow-condensed-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url("/fontes/barlow-condensed-latin-700-normal.woff2") format("woff2")}
+:root {
+  color-scheme: light;
+  --ambar: #F5A524;
+  --ambar-hover: #E2920F;
+  --ambar-tinta: #1D1303;
+  --ambar-texto: #875100;
+  --ambar-suave: #FDF0D9;
+  --grafite: #16191D;
+  --grafite-alto: #262B31;
+  --grafite-texto: #C3CAD1;
+  --prata: #F2F0EB;
+  --fundo: #F1F3F5;
+  --superficie: #FFFFFF;
+  --superficie-baixa: #E7EBEE;
+  --linha: #D5DBE0;
+  --contorno: #77828D;
+  --texto: #171B1F;
+  --texto-suave: #4D5761;
+  --foco: #1A5C99;
+  --sucesso: #17703C;
+  --sucesso-suave: #DFF3E6;
+  --atencao: #A63C06;
+  --atencao-suave: #FCE8DC;
+  --erro: #B0183A;
+  --erro-suave: #FBE3E8;
+  --informacao: #1A5C99;
+  --informacao-suave: #E0EDF8;
+  --etapa-orcamento: #A86700;
+  --etapa-aprovacao: #6A47C2;
+  --etapa-pecas: #B02D77;
+  --etapa-liberado: #17803F;
+  --etapa-finalizado: #5D6872;
+  --sombra-flutuante: 0 12px 32px -8px rgba(22,25,29,0.28);
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-5: 24px;
+  --espaco-6: 32px;
+  --espaco-7: 48px;
+  --canto-1: 3px;
+  --canto-2: 6px;
+  --canto-3: 10px;
+  --altura-controle: 40px;
+  --altura-toque: 48px;
+  --altura-linha: 48px;
+  --font-texto: "Barlow", system-ui, sans-serif;
+  --font-titulo: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+[data-tema='oficina'] {
+  color-scheme: dark;
+  --ambar: #F5A524;
+  --ambar-hover: #FFB93F;
+  --ambar-tinta: #1D1303;
+  --ambar-texto: #F7B544;
+  --ambar-suave: #3A2C12;
+  --grafite: #0E1012;
+  --grafite-alto: #22272D;
+  --grafite-texto: #C3CAD1;
+  --prata: #F2F0EB;
+  --fundo: #131518;
+  --superficie: #1C1F24;
+  --superficie-baixa: #272C33;
+  --linha: #343A42;
+  --contorno: #78838F;
+  --texto: #EEF1F4;
+  --texto-suave: #A9B2BD;
+  --foco: #8CC3F5;
+  --sucesso: #4ADB86;
+  --sucesso-suave: #14301F;
+  --atencao: #FF9A5C;
+  --atencao-suave: #3A2114;
+  --erro: #FF8A9B;
+  --erro-suave: #3D1820;
+  --informacao: #8CC3F5;
+  --informacao-suave: #16293A;
+  --etapa-orcamento: #FFB21E;
+  --etapa-aprovacao: #A67CFF;
+  --etapa-pecas: #FF8CC6;
+  --etapa-liberado: #2BD46F;
+  --etapa-finalizado: #7FC97F;
+  --sombra-flutuante: 0 12px 32px -8px rgba(0,0,0,0.7);
+}
