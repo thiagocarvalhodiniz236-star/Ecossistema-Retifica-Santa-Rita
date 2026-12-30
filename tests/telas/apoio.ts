@@ -22,13 +22,23 @@ export async function preencherEntrada(page: Page, email: string, senha = SENHA)
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
 }
 
+/** Antes disso, o que se digita ou envia se perde. */
+async function esperarPronta(page: Page) {
+  await page.getByText('Atualizado agora').waitFor();
+  // Sobra de conteúdo escondido indica que a página foi montada duas vezes.
+  await expect(page.locator('div[hidden][id^="S:"]')).toHaveCount(0);
+}
+
+export async function irPara(page: Page, caminho: string) {
+  await page.goto(caminho);
+  await esperarPronta(page);
+}
+
 /** Abre outro "computador", com login próprio. */
 export async function abrirComo(browser: Browser, email: string, caminho = '/') {
   const page = await (await browser.newContext()).newPage();
   await page.goto(caminho);
   await preencherEntrada(page, email);
-  await page.getByText('Atualizado agora').waitFor();
-  // Sobra de conteúdo escondido indica que a página foi montada duas vezes.
-  await expect(page.locator('div[hidden][id^="S:"]')).toHaveCount(0);
+  await esperarPronta(page);
   return page;
 }

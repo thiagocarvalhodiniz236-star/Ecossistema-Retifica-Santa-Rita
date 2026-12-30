@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import type { Pessoa } from '../banco/apoio';
-import { abrirComo, empresaPronta, pessoaPronta } from './apoio';
+import { abrirComo, empresaPronta, irPara, pessoaPronta } from './apoio';
 
 const emitir = async (p: Pessoa, mais: object = {}) => {
   const dados = { nome: 'Cliente Teste', valor_centavos: 10000, data_recebimento: '2026-01-05', os: '', tipo_pagamento: 'pix', ...mais };
@@ -18,11 +18,6 @@ const semImpressora = (page: Page) =>
       window.dispatchEvent(new Event('afterprint'));
     };
   });
-/** Espera a página responder: antes disso, o que se digita ou envia se perde. */
-const irPara = async (page: Page, caminho: string) => {
-  await page.goto(caminho);
-  await page.getByText('Atualizado agora').waitFor();
-};
 const folha = (page: Page) => page.getByRole('article', { name: /Recibo nº|Prévia/ });
 
 test('emitir com prévia, imprimir, 2ª via e PDF', async ({ browser }) => {
