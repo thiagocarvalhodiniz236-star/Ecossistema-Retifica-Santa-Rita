@@ -1,7 +1,7 @@
 'use client';
 
 import { CircleUserRound, Moon, Sun } from 'lucide-react';
-import Link from 'next/link';
+import Link from '@/componentes/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { MENU } from '@/modulos/registro';

@@ -1,6 +1,6 @@
 import { cookies } from 'next/headers';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/componentes/link';
 import type { ReactNode } from 'react';
 import { AvisosRapidos } from '@/componentes/aviso-rapido';
 import { MenuCelular, MenuLateral, TrocarTema } from '@/componentes/menu';

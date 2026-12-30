@@ -11,8 +11,10 @@ As contas pertencem à empresa. Senhas e chaves nunca entram no repositório nem
 ## 2. Hospedagem (Vercel)
 
 1. Importe este repositório.
-2. Preencha as três variáveis de `.env.example`. `SUPABASE_SECRET_KEY` é secreta e não recebe o prefixo `NEXT_PUBLIC_`.
-3. Escolha a região **São Paulo (gru1)** para as funções, perto do banco.
+2. Preencha as três variáveis de `.env.example` só no ambiente **Production**. `SUPABASE_SECRET_KEY` é secreta e não recebe o prefixo `NEXT_PUBLIC_`.
+3. Em Settings, Environments, Production, Branch Tracking, use a branch `main`.
+
+A região das funções, São Paulo (gru1), perto do banco, já está em `vercel.json`.
 
 ## 3. Primeira empresa
 

@@ -1,5 +1,5 @@
 import { SearchX } from 'lucide-react';
-import Link from 'next/link';
+import Link from '@/componentes/link';
 import { Vazio } from '@/componentes/basicos';
 
 export default function NaoEncontrado() {
