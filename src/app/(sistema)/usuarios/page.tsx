@@ -1,6 +1,6 @@
 import { CircleCheck, Clock, SearchX, UserPlus, UserX } from 'lucide-react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/componentes/link';
 import { Cabeca, Etiqueta, Vazio } from '@/componentes/basicos';
 import { Busca, Coluna, Filtro, LimparFiltros, Paginas } from '@/componentes/lista';
 import { faixa, lerBusca, lerOpcao, lerOrdem, lerPagina, POR_PAGINA, type Parametros } from '@/lib/consulta';

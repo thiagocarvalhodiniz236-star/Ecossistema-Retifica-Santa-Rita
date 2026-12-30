@@ -1,6 +1,6 @@
 import { ChevronLeft } from 'lucide-react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/componentes/link';
 import { notFound } from 'next/navigation';
 import { z } from 'zod';
 import { Aviso, Cabeca, Painel } from '@/componentes/basicos';

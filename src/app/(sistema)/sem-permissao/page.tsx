@@ -1,6 +1,6 @@
 import { Lock } from 'lucide-react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/componentes/link';
 import { Vazio } from '@/componentes/basicos';
 
 export const metadata: Metadata = { title: 'Sem permissão' };
