@@ -18,6 +18,11 @@ const semImpressora = (page: Page) =>
       window.dispatchEvent(new Event('afterprint'));
     };
   });
+/** Espera a página responder: antes disso, o que se digita ou envia se perde. */
+const irPara = async (page: Page, caminho: string) => {
+  await page.goto(caminho);
+  await page.getByText('Atualizado agora').waitFor();
+};
 const folha = (page: Page) => page.getByRole('article', { name: /Recibo nº|Prévia/ });
 
 test('emitir com prévia, imprimir, 2ª via e PDF', async ({ browser }) => {
@@ -25,7 +30,7 @@ test('emitir com prévia, imprimir, 2ª via e PDF', async ({ browser }) => {
   const page = await abrirComo(browser, admin.email, '/recibos');
   await semImpressora(page);
   await expect(page.getByText('Nenhum recibo emitido ainda')).toBeVisible();
-  await page.goto('/recibos/novo');
+  await irPara(page, '/recibos/novo');
   await page.getByRole('button', { name: 'Emitir e imprimir' }).click();
   await expect(page.getByText('Informe o nome de quem pagou.')).toBeVisible();
   await expect(page.getByText('Informe um valor maior que zero.')).toBeVisible();
@@ -46,7 +51,7 @@ test('emitir com prévia, imprimir, 2ª via e PDF', async ({ browser }) => {
   await expect(folha(page)).toContainText('000001');
   await expect(folha(page)).not.toContainText('2ª VIA');
   await expect(page.getByText('imprimiu o recibo nº 000001')).toBeVisible();
-  await page.goto('/recibos/1');
+  await irPara(page, '/recibos/1');
   await expect(folha(page)).toContainText('2ª VIA');
   await expect(page.locator('html')).not.toHaveAttribute('data-impressoes');
 
@@ -62,7 +67,7 @@ test('recibo igual em seguida pede confirmação', async ({ browser }) => {
   const page = await abrirComo(browser, admin.email);
   await semImpressora(page);
   const preencher = async () => {
-    await page.goto('/recibos/novo');
+    await irPara(page, '/recibos/novo');
     await page.getByLabel('Nome de quem pagou').fill('José Repetido');
     await page.getByLabel('Valor recebido').pressSequentially('5000');
     await page.getByLabel('Tipo de pagamento').selectOption('dinheiro');
@@ -95,7 +100,7 @@ test('corrigir gera outro número e cancelar é definitivo', async ({ browser })
   await expect(folha(page)).toContainText('Justificativa: Nome digitado errado');
   await expect(page.getByRole('button', { name: 'Cancelar recibo' })).toHaveCount(0);
 
-  await page.goto('/recibos/2');
+  await irPara(page, '/recibos/2');
   await page.getByRole('button', { name: 'Cancelar recibo' }).click();
   await page.getByLabel('Justificativa').fill('Pagamento devolvido');
   await page.getByRole('button', { name: 'Confirmar cancelamento' }).click();
@@ -123,7 +128,7 @@ test('lista: busca por nome, CPF e número, filtros e atualização sozinha', as
   await page.getByLabel('Pagamento').selectOption('');
   await page.getByLabel('Recebido de').fill('2026-02-01');
   await expect(linhas).toContainText('Outra Pessoa');
-  await page.goto('/recibos');
+  await irPara(page, '/recibos');
   await emitir(admin, { nome: 'Chegou Agora' });
   await expect(page.getByText('Chegou Agora')).toBeVisible();
 });
@@ -138,8 +143,9 @@ test('modelos, logomarca, ajustes e numeração', async ({ browser }) => {
   await page.getByRole('button', { name: 'Salvar modelo' }).click();
   await expect(page.getByText('Modelo salvo')).toBeVisible();
 
-  await page.goto('/configuracoes');
-  await page.getByLabel('Arquivo da logomarca').setInputFiles('src/app/apple-icon.png');
+  await irPara(page, '/configuracoes');
+  const [escolha] = await Promise.all([page.waitForEvent('filechooser'), page.getByRole('button', { name: 'Enviar logomarca' }).click()]);
+  await escolha.setFiles('src/app/apple-icon.png');
   await expect(page.getByAltText('Logomarca atual')).toBeVisible();
   await page.getByLabel('Margens da folha A4 (mm)').fill('50');
   await page.getByRole('button', { name: 'Salvar ajustes dos recibos' }).click();
@@ -153,7 +159,7 @@ test('modelos, logomarca, ajustes e numeração', async ({ browser }) => {
   await page.getByRole('button', { name: 'Confirmar número' }).click();
   await expect(page.getByText('000120')).toBeVisible();
 
-  await page.goto('/recibos/novo');
+  await irPara(page, '/recibos/novo');
   await page.getByLabel('Modelo').selectOption({ label: 'Retífica de cabeçote' });
   await expect(page.getByLabel('Descrição do recebimento')).toHaveValue('retífica completa');
   await expect(page.getByLabel('Tipo de pagamento')).toHaveValue('pix');
