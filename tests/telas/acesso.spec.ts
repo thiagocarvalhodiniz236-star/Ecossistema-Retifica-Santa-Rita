@@ -92,3 +92,15 @@ test('ficha de usuário de outra empresa não existe para quem não é dela', as
   await page.goto(`/usuarios/${b.admin.id}`);
   await expect(page.getByRole('heading', { name: 'Registro não encontrado' })).toBeVisible();
 });
+
+test('entrar antes de a página terminar de carregar não perde o que foi digitado', async ({ browser }) => {
+  const { admin } = await empresaPronta();
+  const page = await (await browser.newContext()).newPage();
+  await page.route('**/_next/static/**/*.js*', async (rota) => {
+    await new Promise((pronto) => setTimeout(pronto, 2000));
+    await rota.continue();
+  });
+  await page.goto('/entrar', { waitUntil: 'commit' });
+  await preencherEntrada(page, admin.email);
+  await expect(page.getByText('Atualizado agora')).toBeVisible({ timeout: 20_000 });
+});
