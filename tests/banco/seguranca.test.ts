@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { entrar, novaEmpresa, novaPessoa, novoLogin, semLogin, servidor, type Pessoa } from './apoio';
 
-const TABELAS = ['empresas', 'configuracoes', 'usuarios', 'permissoes', 'auditoria'];
+const TABELAS = ['empresas', 'configuracoes', 'configuracoes_recibos', 'usuarios', 'permissoes', 'auditoria'];
 let a: { empresaId: string; admin: Pessoa };
 let b: { empresaId: string; admin: Pessoa };
 let gerente: Pessoa;

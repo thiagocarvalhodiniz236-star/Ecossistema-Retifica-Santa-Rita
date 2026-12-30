@@ -27,18 +27,38 @@ isOneToOne: false
                   ]
                 },"configuracoes": {
                   Row: {
-                    "atualizado_em": string,"atualizado_por": string | null,"cep": string,"cidade": string,"cnpj": string,"email": string,"empresa_id": string,"endereco": string,"estado": string,"nome_fantasia": string,"razao_social": string,"telefone": string,"versao": number,"whatsapp": string
+                    "atualizado_em": string,"atualizado_por": string | null,"cep": string,"cidade": string,"cnpj": string,"email": string,"empresa_id": string,"endereco": string,"estado": string,"inscricao_estadual": string,"nome_fantasia": string,"ramo": string,"razao_social": string,"telefone": string,"versao": number,"whatsapp": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "atualizado_em"?: string,"atualizado_por"?: string | null,"cep"?: string,"cidade"?: string,"cnpj"?: string,"email"?: string,"empresa_id": string,"endereco"?: string,"estado"?: string,"nome_fantasia": string,"razao_social"?: string,"telefone"?: string,"versao"?: number,"whatsapp"?: string
+                    "atualizado_em"?: string,"atualizado_por"?: string | null,"cep"?: string,"cidade"?: string,"cnpj"?: string,"email"?: string,"empresa_id": string,"endereco"?: string,"estado"?: string,"inscricao_estadual"?: string,"nome_fantasia": string,"ramo"?: string,"razao_social"?: string,"telefone"?: string,"versao"?: number,"whatsapp"?: string
                   }
                   Update: {
-                    "atualizado_em"?: string,"atualizado_por"?: string | null,"cep"?: string,"cidade"?: string,"cnpj"?: string,"email"?: string,"empresa_id"?: string,"endereco"?: string,"estado"?: string,"nome_fantasia"?: string,"razao_social"?: string,"telefone"?: string,"versao"?: number,"whatsapp"?: string
+                    "atualizado_em"?: string,"atualizado_por"?: string | null,"cep"?: string,"cidade"?: string,"cnpj"?: string,"email"?: string,"empresa_id"?: string,"endereco"?: string,"estado"?: string,"inscricao_estadual"?: string,"nome_fantasia"?: string,"ramo"?: string,"razao_social"?: string,"telefone"?: string,"versao"?: number,"whatsapp"?: string
                   }
                   Relationships: [
                     {
       foreignKeyName: "configuracoes_empresa_id_fkey"
+      columns: ["empresa_id"]
+isOneToOne: true
+      referencedRelation: "empresas"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"configuracoes_recibos": {
+                  Row: {
+                    "atualizado_em": string,"atualizado_por": string | null,"empresa_id": string,"impressao_automatica": boolean,"margem_mm": number,"mostrar_logo": boolean,"texto_rodape": string,"versao": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "atualizado_em"?: string,"atualizado_por"?: string | null,"empresa_id": string,"impressao_automatica"?: boolean,"margem_mm"?: number,"mostrar_logo"?: boolean,"texto_rodape"?: string,"versao"?: number
+                  }
+                  Update: {
+                    "atualizado_em"?: string,"atualizado_por"?: string | null,"empresa_id"?: string,"impressao_automatica"?: boolean,"margem_mm"?: number,"mostrar_logo"?: boolean,"texto_rodape"?: string,"versao"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "configuracoes_recibos_empresa_id_fkey"
       columns: ["empresa_id"]
 isOneToOne: true
       referencedRelation: "empresas"
@@ -58,6 +78,26 @@ isOneToOne: true
                   }
                   Relationships: [
                     
+                  ]
+                },"logos": {
+                  Row: {
+                    "criado_em": string,"criado_por": string | null,"dados": string,"empresa_id": string,"id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "criado_em"?: string,"criado_por"?: string | null,"dados": string,"empresa_id"?: string,"id"?: string
+                  }
+                  Update: {
+                    "criado_em"?: string,"criado_por"?: string | null,"dados"?: string,"empresa_id"?: string,"id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "logos_empresa_id_fkey"
+      columns: ["empresa_id"]
+isOneToOne: false
+      referencedRelation: "empresas"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"numeracoes": {
                   Row: {
@@ -119,6 +159,64 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"recibos": {
+                  Row: {
+                    "busca": string | null,"cancelado_em": string | null,"cancelado_por": string | null,"cancelado_por_nome": string | null,"chave": string,"data_recebimento": string,"descricao": string,"documento": string,"emitido_em": string,"emitido_por": string | null,"emitido_por_nome": string,"empresa": NonNullable<Json>,"empresa_id": string,"id": string,"impressoes": number,"justificativa": string | null,"logo_id": string | null,"nome": string,"numero": number,"observacoes": string,"os": string,"pdfs": number,"situacao": string,"substitui": number | null,"substituido_por": number | null,"tipo_pagamento": Database["public"]['Enums']["tipo_pagamento"],"valor_centavos": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "busca"?: never,"cancelado_em"?: string | null,"cancelado_por"?: string | null,"cancelado_por_nome"?: string | null,"chave": string,"data_recebimento": string,"descricao"?: string,"documento"?: string,"emitido_em"?: string,"emitido_por"?: string | null,"emitido_por_nome": string,"empresa": NonNullable<Json>,"empresa_id": string,"id"?: string,"impressoes"?: number,"justificativa"?: string | null,"logo_id"?: string | null,"nome": string,"numero": number,"observacoes"?: string,"os"?: string,"pdfs"?: number,"situacao"?: string,"substitui"?: number | null,"substituido_por"?: number | null,"tipo_pagamento": Database["public"]['Enums']["tipo_pagamento"],"valor_centavos": number
+                  }
+                  Update: {
+                    "busca"?: never,"cancelado_em"?: string | null,"cancelado_por"?: string | null,"cancelado_por_nome"?: string | null,"chave"?: string,"data_recebimento"?: string,"descricao"?: string,"documento"?: string,"emitido_em"?: string,"emitido_por"?: string | null,"emitido_por_nome"?: string,"empresa"?: NonNullable<Json>,"empresa_id"?: string,"id"?: string,"impressoes"?: number,"justificativa"?: string | null,"logo_id"?: string | null,"nome"?: string,"numero"?: number,"observacoes"?: string,"os"?: string,"pdfs"?: number,"situacao"?: string,"substitui"?: number | null,"substituido_por"?: number | null,"tipo_pagamento"?: Database["public"]['Enums']["tipo_pagamento"],"valor_centavos"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "recibos_empresa_id_fkey"
+      columns: ["empresa_id"]
+isOneToOne: false
+      referencedRelation: "empresas"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "recibos_empresa_id_substitui_fkey"
+      columns: ["empresa_id","substitui"]
+isOneToOne: false
+      referencedRelation: "recibos"
+      referencedColumns: ["empresa_id","numero"]
+    },{
+      foreignKeyName: "recibos_empresa_id_substituido_por_fkey"
+      columns: ["empresa_id","substituido_por"]
+isOneToOne: false
+      referencedRelation: "recibos"
+      referencedColumns: ["empresa_id","numero"]
+    },{
+      foreignKeyName: "recibos_logo_id_empresa_id_fkey"
+      columns: ["logo_id","empresa_id"]
+isOneToOne: false
+      referencedRelation: "logos"
+      referencedColumns: ["id","empresa_id"]
+    }
+                  ]
+                },"recibos_modelos": {
+                  Row: {
+                    "ativo": boolean,"atualizado_em": string,"atualizado_por": string | null,"criado_em": string,"criado_por": string | null,"descricao": string,"empresa_id": string,"id": string,"nome": string,"observacoes": string,"tipo_pagamento": Database["public"]['Enums']["tipo_pagamento"] | null,"versao": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "ativo"?: boolean,"atualizado_em"?: string,"atualizado_por"?: string | null,"criado_em"?: string,"criado_por"?: string | null,"descricao"?: string,"empresa_id"?: string,"id"?: string,"nome": string,"observacoes"?: string,"tipo_pagamento"?: Database["public"]['Enums']["tipo_pagamento"] | null,"versao"?: number
+                  }
+                  Update: {
+                    "ativo"?: boolean,"atualizado_em"?: string,"atualizado_por"?: string | null,"criado_em"?: string,"criado_por"?: string | null,"descricao"?: string,"empresa_id"?: string,"id"?: string,"nome"?: string,"observacoes"?: string,"tipo_pagamento"?: Database["public"]['Enums']["tipo_pagamento"] | null,"versao"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "recibos_modelos_empresa_id_fkey"
+      columns: ["empresa_id"]
+isOneToOne: false
+      referencedRelation: "empresas"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"usuarios": {
                   Row: {
                     "ativo": boolean,"atualizado_em": string,"atualizado_por": string | null,"busca": string | null,"criado_em": string,"criado_por": string | null,"email": string,"empresa_id": string,"id": string,"nome": string,"papel": Database["public"]['Enums']["papel_usuario"],"trocar_senha": boolean,"versao": number
@@ -148,15 +246,38 @@ isOneToOne: false
             "atualizar_usuario":
 { Args: { "p_id": string,"p_nome": string,"p_papel": Database["public"]['Enums']["papel_usuario"],"p_permissoes": (string)[],"p_versao": number }; Returns: undefined
                            },
+"avancar_numeracao_dos_recibos":
+{ Args: { "p_proximo": number }; Returns: undefined
+                           },
+"cancelar_recibo":
+{ Args: { "p_justificativa": string,"p_numero": number }; Returns: undefined
+                           },
 "confirmar_troca_de_senha":
 { Args: Record<PropertyKey, never>; Returns: undefined
                            },
 "criar_usuario":
 { Args: { "p_id": string,"p_nome": string,"p_papel": Database["public"]['Enums']["papel_usuario"],"p_permissoes": (string)[] }; Returns: undefined
+                           },
+"emitir_recibo":
+{ Args: { "p_chave": string,"p_confirmar"?: boolean,"p_corrigir"?: number,"p_dados": Json,"p_justificativa"?: string }; Returns: number
+                           },
+"importar_recibos":
+{ Args: { "p_empresa": string,"p_proximo": number,"p_recibos": Json }; Returns: number
+                           },
+"proximo_recibo":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
+"registrar_saida_do_recibo":
+{ Args: { "p_numero": number,"p_pdf": boolean }; Returns: undefined
+                           },
+"resumo_dos_recibos":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "cancelados": number,"cancelados_no_mes": number,"no_mes": number,"recebido_no_mes": number,"total": number,"ultimo": number
+            }[]
                            }
           }
           Enums: {
-            "papel_usuario": "administrador"|"gerente"|"funcionario"
+            "papel_usuario": "administrador"|"gerente"|"funcionario","tipo_pagamento": "dinheiro"|"pix"|"cartao_debito"|"cartao_credito"|"transferencia"|"cheque"|"outros"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -272,7 +393,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "papel_usuario": ["administrador", "gerente", "funcionario"]
+            "papel_usuario": ["administrador", "gerente", "funcionario"],"tipo_pagamento": ["dinheiro", "pix", "cartao_debito", "cartao_credito", "transferencia", "cheque", "outros"]
           }
         }
 } as const

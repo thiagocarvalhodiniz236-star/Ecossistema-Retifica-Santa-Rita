@@ -2,19 +2,29 @@
 
 import { CloudCheck, CloudOff } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { createContext, startTransition, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, startTransition, useContext, useEffect, useRef, useState, useTransition, type ReactNode } from 'react';
 import { bancoNoNavegador } from '@/lib/supabase/navegador';
 
 type Conexao = 'conectando' | 'ligada' | 'fora';
 const Contexto = createContext<Conexao>('ligada');
 export const useConexao = () => useContext(Contexto);
 
-const TABELAS = ['usuarios', 'configuracoes', 'auditoria'] as const;
+const TABELAS = ['usuarios', 'configuracoes', 'auditoria', 'recibos', 'recibos_modelos', 'configuracoes_recibos'] as const;
 
 /** Atualiza a tela aberta quando algo muda no banco. O banco só avisa sobre o que a pessoa pode ver. */
 export function TempoReal({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [conexao, definirConexao] = useState<Conexao>('conectando');
+  const [atualizando, iniciar] = useTransition();
+  const andamento = useRef({ ocupado: false, pendente: false });
+
+  // Uma atualização por vez: o que muda durante uma delas entra na próxima, em vez de disputar com ela.
+  useEffect(() => {
+    andamento.current.ocupado = atualizando;
+    if (atualizando || !andamento.current.pendente) return;
+    andamento.current.pendente = false;
+    iniciar(() => router.refresh());
+  }, [atualizando, router]);
 
   useEffect(() => {
     const banco = bancoNoNavegador();
@@ -24,7 +34,10 @@ export function TempoReal({ children }: { children: ReactNode }) {
     const setConexao = (c: Conexao) => startTransition(() => definirConexao(c));
     const atualizar = () => {
       clearTimeout(espera);
-      espera = setTimeout(() => router.refresh(), 250);
+      espera = setTimeout(() => {
+        if (andamento.current.ocupado) andamento.current.pendente = true;
+        else iniciar(() => router.refresh());
+      }, 250);
     };
 
     const canal = banco.channel('empresa');

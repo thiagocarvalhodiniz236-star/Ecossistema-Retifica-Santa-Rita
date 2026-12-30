@@ -48,6 +48,16 @@ export function Campo({ rotulo, ajuda, erro, opcional, largura, ...resto }: Base
   );
 }
 
+export function AreaDeTexto({ rotulo, ajuda, erro, opcional, largura, ...resto }: Base & Omit<ComponentProps<'textarea'>, 'id'>) {
+  const id = useId();
+  const base = { rotulo, ajuda, erro, opcional, largura };
+  return (
+    <Moldura id={id} {...base}>
+      <textarea {...ligar(id, base)} {...resto} />
+    </Moldura>
+  );
+}
+
 export function Selecao({ rotulo, ajuda, erro, opcional, largura, children, ...resto }: Base & Omit<ComponentProps<'select'>, 'id'>) {
   const id = useId();
   const base = { rotulo, ajuda, erro, opcional, largura };

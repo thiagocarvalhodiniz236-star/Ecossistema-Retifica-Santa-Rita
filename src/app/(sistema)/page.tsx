@@ -1,6 +1,6 @@
 import { ClipboardCheck, History } from 'lucide-react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/componentes/link';
 import { Cabeca, Painel, Vazio } from '@/componentes/basicos';
 import { exigirSessao, pode } from '@/lib/sessao';
 import { lerAtividades } from '@/modulos/auditoria/consultas';

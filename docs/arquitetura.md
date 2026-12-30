@@ -40,4 +40,5 @@ O catálogo fica em `permissoes_catalogo`: o que existe, com o que cada nível c
 - **Sem recuperação de senha por e-mail.** O administrador gera uma senha temporária, trocada no primeiro acesso. Não depende de serviço de e-mail.
 - **A chave secreta** só cria login, troca e-mail e gera senha (`src/lib/supabase/admin.ts`). O resto usa o login da pessoa.
 - **O menu mostra só áreas prontas** e liberadas para a pessoa.
+- **A logomarca fica no banco** (`logos`, PNG de até 1 MB), protegida pelo login como o resto. Dispensa outro serviço de arquivos.
 - **O administrador geral da plataforma**, os planos e as assinaturas ficam para a etapa 9. Hoje, uma empresa nova é criada com `npm run empresa:criar`.

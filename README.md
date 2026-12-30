@@ -2,10 +2,11 @@
 
 Sistema da Retífica Santa Rita: ferramentas, estoque, recibos, ordens de serviço, clientes, usuários e relatórios em um só lugar.
 
-**Situação:** etapa 1 de 9 (estrutura, banco de dados, login, usuários e histórico de atividades).
+**Situação:** etapas prontas: 1 (estrutura, banco de dados, login, usuários e histórico de atividades) e 4 (recibos).
 
 - [Plano do sistema](https://claude.ai/artifact/NfBrscKGdHoQpJVAF8PWST) e [Design System](https://claude.ai/artifact/M5WApKgurxYDSS5hWSvH8s) (acesso restrito)
 - [Arquitetura e regras do código](docs/arquitetura.md)
+- [Como funcionam os recibos](docs/recibos.md)
 - [Como publicar na nuvem](docs/publicar.md)
 
 ## Rodar no computador
